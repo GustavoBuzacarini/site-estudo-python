@@ -87,6 +87,34 @@ botaoAgora.onclick = async () => {
   }
 };
 
+const botaoResultado = el("button", "Ver resultado");
+botaoResultado.type = "button";
+botaoResultado.onclick = async () => {
+  const l = atual;
+  botaoResultado.disabled = true;
+  try {
+    const solucao = await api("/api/solucao?id=" + l.id);
+    if (atual === l) mostrarSolucao(solucao);
+  } catch (e) {
+    alert("Não consegui buscar o resultado. O app.py ainda está rodando? (" + e.message + ")");
+  } finally {
+    botaoResultado.disabled = false;
+  }
+};
+
+// Mostra no painel, sem mexer no que o aluno escreveu nem no status.
+function mostrarSolucao(solucao) {
+  const caixa = el("div");
+  caixa.id = "solucao";
+  const lista = el("ul");
+  for (const t of solucao.explicacao) { const li = el("li"); li.innerHTML = formatar(t); lista.append(li); }
+  caixa.append(el("strong", "✅ Exercício resolvido"), el("pre", solucao.codigo),
+    el("strong", "Entenda o código"), lista,
+    el("p", "Agora é com você: escreva a solução com as suas palavras no editor e envie para concluir a lição.", "aviso"));
+  botaoResultado.replaceWith(caixa);
+  caixa.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 function desenharDicas(estado, segundos) {
   const painel = $("painel-dicas");
   painel.hidden = !estado.ativo;
@@ -102,7 +130,7 @@ function desenharDicas(estado, segundos) {
     painel.append(texto);
     painel.append(botaoAgora);
   } else {
-    painel.append(el("p", "Essas são todas as dicas. Você consegue!", "aviso"));
+    painel.append(el("p", "Essas são todas as dicas. Tente mais uma vez antes de ver o resultado.", "aviso"), botaoResultado);
   }
 }
 

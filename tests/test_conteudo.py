@@ -2,6 +2,7 @@ import unittest
 
 from plataforma import corretor
 from plataforma.conteudo import NIVEIS
+from plataforma.conteudo.explicacoes import EXPLICACOES
 
 TODOS = [e for _, _, lista in NIVEIS for e in lista]
 
@@ -21,6 +22,11 @@ class Conteudo(unittest.TestCase):
                 self.assertTrue(e["licao"] and e["exemplo"] and e["enunciado"])
                 self.assertIn(e["dificuldade"], ("fácil", "médio", "difícil"))
                 self.assertGreaterEqual(len(e["dicas"]), 3)
+
+    def test_explicacoes(self):
+        """@spec:AC-011 toda solução tem explicação"""
+        self.assertEqual(set(EXPLICACOES), {e["id"] for e in TODOS})
+        self.assertTrue(all(EXPLICACOES.values()))
 
     def test_solucoes_ficam_verdes(self):
         """@spec:AC-003 toda solução de referência fica verde com parabéns"""

@@ -60,6 +60,11 @@ Como aluno, quero pensar antes de cada dica, para aprender de verdade.
 - **Quando** clico em "Próxima dica agora"
 - **Então** a dica seguinte aparece sem espera, e a contagem de 2 minutos recomeça para a próxima
 
+#### AC-011 — Resultado depois de todas as dicas
+- **Dado** todas as dicas já liberadas
+- **Quando** clico em "Ver resultado"
+- **Então** vejo o exercício resolvido e explicado, sem mudar meu código nem meu progresso; antes da última dica o resultado não é liberado
+
 ### US-004 — Acompanhar e estudar com conforto
 Como aluno, quero ver meu progresso num site confortável, para continuar de onde parei.
 

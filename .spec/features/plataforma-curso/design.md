@@ -12,10 +12,10 @@ Projeto novo, pasta vazia.
 ## 3. Problema e motivação
 Praticar Python com retorno imediato, sem custo (PRD).
 ## 4. Escopo e não objetivos
-AC-001 a AC-009. Fora: contas, nuvem, IA paga.
+AC-001 a AC-011. Fora: contas, nuvem, IA paga.
 ## 5. Solução e arquitetura
 app.py sobe plataforma/servidor.py em 127.0.0.1. conteudo/ guarda lições; corretor.py avalia; dicas.py calcula liberação; progresso.py grava progresso.json; web/ é a interface.
-API: GET /api/curso; GET /api/dicas?id=; POST /api/enviar {id,codigo}; POST /api/dicas/iniciar {id}; POST /api/dicas/adiantar {id} (recua o início para liberar a próxima; só com as dicas já ativadas).
+API: GET /api/curso; GET /api/dicas?id=; POST /api/enviar {id,codigo}; POST /api/dicas/iniciar {id}; POST /api/dicas/adiantar {id} (recua o início para liberar a próxima; só com as dicas já ativadas); GET /api/solucao?id= (recusa com 403 até a última dica ser liberada).
 Níveis: verde = todos os testes e requisitos; laranja = metade ou mais, falta só um requisito, imprimiu em vez de retornar, erro de digitação com a estrutura presente, ou tempo esgotado; vermelho = o resto.
 ## 6. Riscos e mitigação
 | Risco | Probabilidade | Impacto | Mitigação |

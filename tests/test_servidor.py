@@ -63,6 +63,24 @@ class Servidor(unittest.TestCase):
             e = dica("/api/dicas/adiantar")
         self.assertEqual((len(e["liberadas"]), e["proxima_em"]), (e["total"], None))
 
+    def test_resultado_depois_das_dicas(self):
+        """@spec:AC-011 o resultado só é liberado depois da última dica e não muda o progresso"""
+        rota, corpo = "/api/solucao?id=ini-print", {"id": "ini-print"}
+        self.assertEqual(self.pedir(rota)[0], 403)
+        self.pedir("/api/dicas/iniciar", corpo)
+        for _ in range(3):
+            status, t = self.pedir(rota)
+            self.assertEqual(status, 403)
+            self.assertNotIn("codigo", t)
+            self.pedir("/api/dicas/adiantar", corpo)
+        status, t = self.pedir(rota)
+        self.assertEqual(status, 200)
+        self.assertIn("Olá, IA!", json.loads(t)["codigo"])
+        self.assertTrue(json.loads(t)["explicacao"])
+        licao = json.loads(self.pedir("/api/curso")[1])["niveis"][0]["licoes"][0]
+        self.assertEqual((licao["status"], licao["codigo"]), (None, None))
+        self.assertEqual(self.pedir("/api/solucao?id=nao-existe")[0], 404)
+
     def test_curso_nao_vaza_respostas(self):
         """@spec:AC-002 a API entrega as lições sem soluções nem dicas"""
         status, t = self.pedir("/api/curso")

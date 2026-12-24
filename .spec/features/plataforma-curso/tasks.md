@@ -28,3 +28,8 @@ Documentos: [PRD](prd.md) · [ADR](adr.md) · [TDD](design.md) · [Pesquisa](res
 
 - Refs: AC-010
 - Arquivos: plataforma/dicas.py, plataforma/progresso.py, plataforma/servidor.py, plataforma/web/app.js, tests/test_servidor.py, README.md
+
+## T-006 — Botão de resultado [concluida]
+
+- Refs: AC-011
+- Arquivos: plataforma/conteudo/explicacoes.py, plataforma/servidor.py, plataforma/web/app.js, tests/test_conteudo.py, tests/test_servidor.py, README.md

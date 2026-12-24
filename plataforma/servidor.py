@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import corretor, dicas
 from .conteudo import NIVEIS, por_id
+from .conteudo.explicacoes import EXPLICACOES
 from .progresso import Progresso
 
 WEB = Path(__file__).with_name("web")
@@ -73,6 +74,14 @@ def criar_servidor(porta=8000, arquivo_progresso="progresso.json", relogio=time.
                 exercicio = por_id(parse_qs(url.query).get("id", [""])[0])
                 if exercicio:
                     return self.responder(200, self.estado_dicas(exercicio))
+            if url.path == "/api/solucao":
+                exercicio = por_id(parse_qs(url.query).get("id", [""])[0])
+                if exercicio:
+                    estado = self.estado_dicas(exercicio)
+                    if len(estado["liberadas"]) < estado["total"]:
+                        return self.responder(403, {"erro": "veja todas as dicas primeiro"})
+                    return self.responder(200, {"codigo": exercicio["solucao"],
+                                                "explicacao": EXPLICACOES[exercicio["id"]]})
             self.responder(404, {"erro": "não encontrado"})
 
         def do_POST(self):

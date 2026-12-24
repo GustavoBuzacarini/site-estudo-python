@@ -33,6 +33,8 @@ Resultado: estudar e praticar no próprio computador. Métrica: exercícios com 
 
 Pedido adicional do cliente, no chat: "as vezes preciso saber da dica na hora, entoa quero que após ativar a dica, se eu quiser a dica ja sem esperar o tempo tenha um proximo botão para me dar a dica imediata". Critério: AC-010.
 
+Outro pedido do cliente, no chat: "após ter feito todas as dicas, quero que tenha botão de resultado do exercicio, após pressionar ele fara o exercicio como pedido". Critério: AC-011.
+
 ## Escopo e exclusões
 
 Uso individual, local. Fora: contas, publicação na internet, correção por IA paga (recusada pelo cliente).
