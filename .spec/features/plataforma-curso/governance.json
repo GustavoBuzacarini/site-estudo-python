@@ -8,9 +8,9 @@
     "summary": "AC-010 estende AC-006 a pedido do cliente: o aluno escolhe pular a espera; a liberação automática a cada 2 minutos continua. Sem conflito com a constituição.",
     "reviewer": "Claude Code, pedido adicional no chat",
     "conflicts": [],
-    "fingerprint": "3000f63bf9d36abd4b2640965058965ce28cc6a0d685f13ab21d952a1804f191",
-    "ownFingerprint": "3000f63bf9d36abd4b2640965058965ce28cc6a0d685f13ab21d952a1804f191",
-    "reviewedAt": "2026-12-24T19:50:31.736Z",
+    "fingerprint": "fe9dfb6f7e59dc0b58c73d518273d7bc14ac8ecd62f432170bf23ea0bc223e19",
+    "ownFingerprint": "fe9dfb6f7e59dc0b58c73d518273d7bc14ac8ecd62f432170bf23ea0bc223e19",
+    "reviewedAt": "2026-12-24T19:50:50.766Z",
     "documents": [
       ".spec/features/plataforma-curso/prd.md",
       ".spec/features/plataforma-curso/adr.md",

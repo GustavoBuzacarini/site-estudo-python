@@ -1,6 +1,16 @@
 {
   "testCommand": "py tests/run_tap.py",
   "reporter": "tap",
-  "testGlobs": ["tests/**"],
-  "srcGlobs": ["app.py", "plataforma/**"]
+  "testGlobs": [
+    "tests/**"
+  ],
+  "srcGlobs": [
+    "app.py",
+    "plataforma/**"
+  ],
+  "ignoreGlobs": [
+    ".git/**",
+    ".spec/**",
+    "**/__pycache__/**"
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "feature": "plataforma-curso",
-  "timestamp": "2026-12-24T19:50:45.317Z",
-  "gitRev": "0eaa21b",
+  "timestamp": "2026-12-24T19:51:04.465Z",
+  "gitRev": "ed69e80",
   "command": "py tests/run_tap.py",
   "reporter": "tap",
   "exitCode": 0,
