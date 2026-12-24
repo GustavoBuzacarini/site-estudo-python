@@ -1,0 +1,57 @@
+{
+  "feature": "plataforma-curso",
+  "timestamp": "2026-12-24T19:30:32.534Z",
+  "gitRev": "82941f1",
+  "command": "py tests/run_tap.py",
+  "reporter": "tap",
+  "exitCode": 0,
+  "testsParsed": 14,
+  "results": {
+    "AC-001": {
+      "status": "pass",
+      "testName": "@spec:AC-001 três níveis em ordem, cada um com várias lições",
+      "method": "tap"
+    },
+    "AC-002": {
+      "status": "pass",
+      "testName": "@spec:AC-002 toda lição tem explicação, exemplo, enunciado, dificuldade e 3 dicas",
+      "method": "tap"
+    },
+    "AC-003": {
+      "status": "pass",
+      "testName": "@spec:AC-003 toda solução de referência fica verde com parabéns",
+      "method": "tap"
+    },
+    "AC-004": {
+      "status": "pass",
+      "testName": "@spec:AC-004 erro pequeno fica laranja e diz o que ajustar",
+      "method": "tap"
+    },
+    "AC-005": {
+      "status": "pass",
+      "testName": "@spec:AC-005 enviar o código inicial sem mexer fica vermelho",
+      "method": "tap"
+    },
+    "AC-007": {
+      "status": "pass",
+      "testName": "@spec:AC-007 laço infinito é interrompido com aviso",
+      "method": "tap"
+    },
+    "AC-006": {
+      "status": "pass",
+      "testName": "@spec:AC-006 nenhuma dica antes de 2 minutos e uma a cada intervalo",
+      "method": "tap"
+    },
+    "AC-008": {
+      "status": "pass",
+      "testName": "@spec:AC-008 o progresso fica salvo e um erro depois não apaga o verde",
+      "method": "tap"
+    },
+    "AC-009": {
+      "status": "pass",
+      "testName": "@spec:AC-009 a página tem botão de tema e os dois temas sem preto ou branco puros",
+      "method": "tap"
+    }
+  },
+  "principles": {}
+}

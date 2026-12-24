@@ -1,7 +1,7 @@
 # Spec: Plataforma de Curso Eng-IA
 
 > feature: plataforma-curso
-> status: em-implementacao
+> status: implementada
 
 Documentos: [PRD](prd.md) · [ADR](adr.md) · [TDD](design.md) · [Pesquisa](research.md) · [Spec](spec.md) · [Tarefas](tasks.md)
 

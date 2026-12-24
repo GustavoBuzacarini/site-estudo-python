@@ -9,6 +9,10 @@ Documentos: [PRD](prd.md) · [ADR](adr.md) · [TDD](design.md) · [Pesquisa](res
 
 Em 2026-12-24, no chat: "Quero que faça um site para eu aprender python, como uma plataforma de curso mesmo, voce me ensina os comandos basicos para iniciantes, depois intermediarios e dificeis, cada ensino um exercicio que voce recomenda fazer para fixar na mete [...] quero este site bem orgazinado, um tema confortavel para estudar [...] faça ele em python [...] exercicios tendo status de dificuldade [...] ao enviar, quero que voce analise o código execute ele, e confirme para mim se esta tudo correto [...] fundo verde [...] por pouco [...] fundo laranja [...] fundo vermelho quando errei bastante [...] botao de dicas [...] 2 min para pensar [...] dando este intervalo de 2 min por dica. Crie uma pasta chamada: \"Plataforma de Curso Eng-IA\"".
 
+Trecho registrado pelo motor:
+
+> Quero que faça um site para eu aprender python, como uma plataforma de curso mesmo, voce me ensina os comandos basicos para iniciantes, depois intermediarios e dificeis, cada ensino um exercicio [...] ao enviar, quero que voce analise o código execute ele, e confirme [...] fundo verde [...] laranja [...] vermelho [...] botao de dicas [...] 2 min [...]
+
 ## Problema, público e contexto
 
 Um estudante iniciante quer virar Engenheiro de IA. O primeiro passo é Python (incluindo async, tipagem, testes, Git, APIs REST/FastAPI e Docker), praticando em vez de só ler.

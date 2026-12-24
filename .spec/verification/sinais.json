@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "sinais": {
+    "PEDIDO_CLIENTE_AUSENTE::plataforma-curso::.spec\\features\\plataforma-curso\\governance.json": {
+      "codigo": "PEDIDO_CLIENTE_AUSENTE",
+      "feature": "plataforma-curso",
+      "ref": ".spec\\features\\plataforma-curso\\governance.json",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-12-24T19:29:51.086Z",
+      "ultimaVez": "2026-12-24T19:30:13.672Z",
+      "gitRev": "82941f1"
+    },
+    "REVISAO_IMPACTO_PENDENTE::plataforma-curso::.spec\\features\\plataforma-curso\\governance.json": {
+      "codigo": "REVISAO_IMPACTO_PENDENTE",
+      "feature": "plataforma-curso",
+      "ref": ".spec\\features\\plataforma-curso\\governance.json",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-12-24T19:29:51.088Z",
+      "ultimaVez": "2026-12-24T19:30:13.674Z",
+      "gitRev": "82941f1"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/conteudo/_base.py": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/conteudo/_base.py",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:29:51.088Z",
+      "ultimaVez": "2026-12-24T19:29:51.088Z",
+      "gitRev": "82941f1"
+    }
+  }
+}
