@@ -24,6 +24,21 @@ Como aluno, quero lições organizadas com exercícios, para evoluir passo a pas
 - **Quando** eu a abro
 - **Então** vejo explicação, exemplo, enunciado, dificuldade e há pelo menos 3 dicas
 
+#### AC-012 — Aula completa antes do exercício
+- **Dado** uma lição qualquer
+- **Quando** eu a abro
+- **Então** vejo, nesta ordem, a explicação completa, um problema resolvido com o raciocínio e um exercício com um problema real; os exemplos da aula mostram exatamente o que o código produz; o que eu já tinha concluído continua concluído
+
+#### AC-013 — Vídeo para complementar
+- **Dado** a explicação de uma lição
+- **Quando** quero ver o tema em vídeo
+- **Então** há um link que abre no YouTube, com título e canal
+
+#### AC-014 — Feedback da lição
+- **Dado** uma lição aberta
+- **Quando** marco opções ou escrevo um comentário e salvo
+- **Então** a opinião fica guardada no computador, com a lição e a data
+
 ### US-002 — Ter o código corrigido
 Como aluno, quero que meu código seja executado e avaliado, para saber se acertei.
 

@@ -55,6 +55,10 @@ def cumpre(arvore, regra, alvo):
         return any(isinstance(n, tipos[regra]) for n in nos)
     if regra == "chama":
         return any(isinstance(n, ast.Call) and _nome_chamada(n) == alvo for n in nos)
+    if regra == "operador":
+        return any(isinstance(n, (ast.BinOp, ast.AugAssign)) and type(n.op).__name__ == alvo for n in nos)
+    if regra == "recebe":
+        return any(a.arg == alvo for f in funcoes for a in f.args.args)
     if regra == "anotado":
         for f in funcoes:
             if f.name == alvo:
@@ -75,10 +79,11 @@ def cumpre(arvore, regra, alvo):
                     pass
         return False
     if regra == "modelo":
-        classe, campo = alvo
+        classe, campo, tipo = alvo
         return any(isinstance(n, ast.ClassDef) and n.name == classe
                    and any(_nome_chamada(b) == "BaseModel" for b in n.bases)
                    and any(isinstance(c, ast.AnnAssign) and getattr(c.target, "id", "") == campo
+                           and getattr(c.annotation, "id", "") == tipo
                            for c in n.body) for n in nos)
     if regra == "parametro":
         return any(getattr(a.annotation, "id", "") == alvo for f in funcoes for a in f.args.args)

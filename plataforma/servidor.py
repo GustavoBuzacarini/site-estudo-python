@@ -6,8 +6,11 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from . import corretor, dicas
+from .avaliacoes import OPCOES, Avaliacoes
 from .conteudo import NIVEIS, por_id
+from .conteudo._base import VERSAO
 from .conteudo.explicacoes import EXPLICACOES
+from .conteudo.videos import VIDEOS
 from .progresso import Progresso
 
 WEB = Path(__file__).with_name("web")
@@ -27,13 +30,18 @@ def curso(progresso):
                                        "enunciado", "inicial", "tipo")}
             licao["status"] = salvo.get("status")
             licao["codigo"] = salvo.get("codigo")
+            licao["antigo"] = salvo.get("antigo", False)
+            video = VIDEOS.get(e["id"])
+            licao["video"] = video and {"titulo": video[0], "canal": video[1],
+                                        "link": "https://www.youtube.com/watch?v=" + video[2]}
             licoes.append(licao)
         niveis.append({"id": nivel_id, "titulo": titulo, "licoes": licoes})
-    return {"niveis": niveis}
+    return {"versao": VERSAO, "opcoes": OPCOES, "niveis": niveis}
 
 
 def criar_servidor(porta=8000, arquivo_progresso="progresso.json", relogio=time.time):
-    progresso = Progresso(arquivo_progresso)
+    progresso = Progresso(arquivo_progresso, VERSAO)
+    avaliacoes = Avaliacoes(Path(arquivo_progresso).with_name("avaliacoes.json"))
 
     class Pedido(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -104,6 +112,13 @@ def criar_servidor(porta=8000, arquivo_progresso="progresso.json", relogio=time.
                 progresso.registrar_envio(exercicio["id"], resultado["nivel"], codigo)
                 resultado["status"] = progresso.ler(exercicio["id"])["status"]
                 return self.responder(200, resultado)
+            if self.path == "/api/avaliar":
+                try:
+                    avaliacoes.registrar(exercicio["id"], dados.get("opcoes", []), dados.get("comentario", ""),
+                                         time.strftime("%Y-%m-%d %H:%M", time.localtime(relogio())))
+                except ValueError as erro:
+                    return self.responder(400, {"erro": str(erro)})
+                return self.responder(200, {"ok": True})
             if self.path == "/api/dicas/iniciar":
                 progresso.iniciar_dicas(exercicio["id"], relogio())
                 return self.responder(200, self.estado_dicas(exercicio))

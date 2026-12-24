@@ -1,129 +1,187 @@
-"""Nível intermediário."""
-from ._base import ex
+"""Nível intermediário: exercícios. O texto das lições está em aulas/."""
+from ._base import ex, igual
 
-_TESTAR_TESTE = """
+_RODAR = """
 def rodar(funcao):
     ambiente = dict(globals())
-    ambiente['eh_par'] = funcao
-    nomes = [n for n in ambiente if n.startswith('test_')]
-    assert nomes, 'crie pelo menos uma função que comece com test_'
+    ambiente['frete_gratis'] = funcao
+    nomes = [n for n in ambiente if n.startswith('test_') and callable(ambiente[n])]
+    if not nomes:
+        raise LookupError('crie pelo menos uma função que comece com test_')
     for n in nomes:
-        copia = type(ambiente[n])(ambiente[n].__code__, ambiente)
-        copia()
+        type(ambiente[n])(ambiente[n].__code__, ambiente)()
 """
+
+
+def _defeito(nome, funcao, falta):
+    return (nome, _RODAR + f"""
+try:
+    rodar({funcao})
+except AssertionError:
+    pass
+else:
+    raise AssertionError({falta!r})""")
+
+
+_PRODUTOS = ("[{'nome': 'copo', 'preco': 10, 'estoque': 5}, {'nome': 'mesa', 'preco': 300, 'estoque': 2}, "
+             "{'nome': 'prato', 'preco': 20, 'estoque': 0}, {'nome': 'vaso', 'preco': 49, 'estoque': 1}, "
+             "{'nome': 'pano', 'preco': 50, 'estoque': 9}]")
 
 LICOES = [
 ex("int-comprehension", "List comprehension", "fácil",
-"Cria uma lista em uma linha: `[expressão for item in sequência if condição]`.",
-"quadrados = [n * n for n in range(5) if n % 2 == 0]",
-"Complete `nomes_longos(nomes)`: devolva em MAIÚSCULAS só os nomes com 5 letras ou mais, usando comprehension.",
-"def nomes_longos(nomes):\n    pass\n",
-"def nomes_longos(nomes):\n    return [n.upper() for n in nomes if len(n) >= 5]",
-["O formato é [algo for n in nomes if condição].",
- "A condição é len(n) >= 5.",
- "O 'algo' é n.upper(). Lembre do return."],
-testes=[("filtra e converte", "assert nomes_longos(['ana','bruno','carla']) == ['BRUNO','CARLA'], f\"obtido {nomes_longos(['ana','bruno','carla'])}\""),
-        ("lista vazia", "assert nomes_longos([]) == [], f'obtido {nomes_longos([])}'"),
-        ("nenhum longo", "assert nomes_longos(['bia']) == [], f\"obtido {nomes_longos(['bia'])}\"")],
-requer=[("comprehension", None, "Use uma list comprehension.")], nome="def nomes_longos"),
+"def ofertas(produtos):\n    pass\n",
+'''def ofertas(produtos):
+    return [p["nome"].upper() for p in produtos if p["preco"] < 50 and p["estoque"] >= 1]''',
+["Você vai criar uma lista a partir de outra. O molde é `[resultado for p in produtos if condição]`.",
+ "Cada `p` é um dicionário. O nome em maiúsculas é `p[\"nome\"].upper()`.",
+ "São duas condições ao mesmo tempo, então junte com `and`: preço menor que 50 e estoque de pelo menos 1.",
+ "Coloque tudo em uma linha, com `return` antes do colchete."],
+testes=[igual("filtra por preço e estoque", f"ofertas({_PRODUTOS})", ["COPO", "VASO"]),
+        igual("lista vazia", "ofertas([])", []),
+        igual("tudo esgotado", "ofertas([{'nome': 'copo', 'preco': 10, 'estoque': 0}])", [])],
+requer=[("comprehension", None, "Use uma list comprehension.")], nome="def ofertas"),
 
 ex("int-excecoes", "Tratando erros com try/except", "médio",
-"`try` tenta executar; `except TipoDoErro` trata a falha sem derrubar o programa.",
-"try:\n    n = int('abc')\nexcept ValueError:\n    n = 0",
-"Complete `dividir(a, b)`: devolva `a / b`, ou `None` se `b` for zero. Use `try/except`.",
-"def dividir(a, b):\n    pass\n",
-"def dividir(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None",
-["Coloque a conta dentro do try.",
- "O erro de dividir por zero chama-se ZeroDivisionError.",
- "No except, retorne None."],
-testes=[("10 / 2", "assert dividir(10, 2) == 5, f'obtido {dividir(10, 2)}'"),
-        ("divisão por zero", "assert dividir(1, 0) is None, f'obtido {dividir(1, 0)}'"),
-        ("0 / 5", "assert dividir(0, 5) == 0, f'obtido {dividir(0, 5)}'")],
-requer=[("try", None, "Use try/except.")], nome="def dividir"),
+"def somar_gastos(celulas):\n    pass\n",
+'''def somar_gastos(celulas):
+    total = 0
+    ignoradas = 0
+    for celula in celulas:
+        try:
+            total += float(celula)
+        except ValueError:
+            ignoradas += 1
+    return total, ignoradas''',
+["Você precisa de dois acumuladores começando em 0: o total e a quantidade de células ignoradas.",
+ "Percorra as células com for e coloque o try **dentro** do laço, para uma célula ruim não parar as outras.",
+ "No try, tente converter e somar: `total += float(celula)`.",
+ "No `except ValueError:`, some 1 às ignoradas. Depois do laço, devolva os dois: `return total, ignoradas`."],
+testes=[igual("exemplo do enunciado", "tuple(somar_gastos(['10', 'a confirmar', '5.5', '']))", (15.5, 2)),
+        igual("tudo certo", "tuple(somar_gastos(['1', '2']))", (3, 0)),
+        igual("erro no começo não para o resto", "tuple(somar_gastos(['?', '7']))", (7, 1)),
+        igual("planilha vazia", "tuple(somar_gastos([]))", (0, 0))],
+requer=[("try", None, "Use try/except.")], nome="def somar_gastos"),
 
 ex("int-classes", "Classes e objetos", "médio",
-"Uma classe é um molde. `__init__` prepara o objeto e `self` é o próprio objeto.",
-"class Cao:\n    def __init__(self, nome):\n        self.nome = nome\n\n    def latir(self):\n        return f'{self.nome}: au!'",
-"Crie a classe `Conta` com `saldo` começando em 0, `depositar(valor)` e `sacar(valor)`, que devolve `False` sem alterar o saldo se não houver dinheiro, e `True` se sacar.",
-"class Conta:\n    pass\n",
-"class Conta:\n    def __init__(self):\n        self.saldo = 0\n\n    def depositar(self, valor):\n        self.saldo += valor\n\n    def sacar(self, valor):\n        if valor > self.saldo:\n            return False\n        self.saldo -= valor\n        return True",
-["Crie __init__(self) com self.saldo = 0.",
- "depositar soma o valor em self.saldo.",
- "Em sacar, teste primeiro se valor > self.saldo e retorne False; senão subtraia e retorne True."],
-testes=[("começa em 0", "c = Conta(); assert c.saldo == 0, f'saldo {c.saldo}'"),
-        ("depositar", "c = Conta(); c.depositar(50); assert c.saldo == 50, f'saldo {c.saldo}'"),
-        ("sacar com saldo", "c = Conta(); c.depositar(50); assert c.sacar(20) is True and c.saldo == 30, f'saldo {c.saldo}'"),
-        ("sacar sem saldo", "c = Conta(); assert c.sacar(10) is False and c.saldo == 0, f'saldo {c.saldo}'")],
-requer=[("classe", None, "Crie uma classe.")], nome="class Conta"),
+"class Carrinho:\n    pass\n",
+'''class Carrinho:
+    def __init__(self):
+        self.itens = {}
+
+    def adicionar(self, nome, preco):
+        self.itens[nome] = preco
+
+    def remover(self, nome):
+        if nome not in self.itens:
+            return False
+        del self.itens[nome]
+        return True
+
+    def total(self):
+        return sum(self.itens.values())''',
+["Comece pelo `__init__(self)`, que cria o dicionário vazio: `self.itens = {}`.",
+ "Em `adicionar(self, nome, preco)`, guarde o preço usando o nome como chave: `self.itens[nome] = preco`.",
+ "Em `remover(self, nome)`, teste primeiro se o nome não está em self.itens e devolva False. Senão, use `del self.itens[nome]` e devolva True.",
+ "Em `total(self)`, devolva `sum(self.itens.values())`. Com o carrinho vazio, a soma já dá 0."],
+testes=[igual("começa vazio", "Carrinho().total()", 0),
+        ("soma os preços", "c = Carrinho(); c.adicionar('livro', 40); c.adicionar('caneta', 5)\nassert c.total() == 45, f'total {c.total()}'"),
+        ("remove o que existe", "c = Carrinho(); c.adicionar('livro', 40)\nassert c.remover('livro') is True, 'remover deveria devolver True'\nassert c.total() == 0, f'total {c.total()}'"),
+        ("não remove o que não existe", "c = Carrinho(); c.adicionar('livro', 40)\nassert c.remover('mesa') is False, 'remover deveria devolver False'\nassert c.total() == 40, f'total {c.total()}'"),
+        ("cada cliente tem o seu carrinho", "a = Carrinho(); b = Carrinho(); a.adicionar('livro', 40)\nassert b.total() == 0, 'os carrinhos estão misturados: crie o dicionário no __init__'")],
+requer=[("classe", None, "Crie uma classe.")], nome="class Carrinho"),
 
 ex("int-arquivos", "Arquivos e JSON", "médio",
-"`with open(...)` abre e fecha o arquivo sozinho. `json.dump` grava e `json.load` lê.",
-"import json\nwith open('dados.json', 'w', encoding='utf-8') as f:\n    json.dump({'a': 1}, f)",
-"Complete `salvar(caminho, dados)` (grava JSON) e `carregar(caminho)` (lê; se o arquivo não existir, devolve `{}`).",
-"import json\n\ndef salvar(caminho, dados):\n    pass\n\ndef carregar(caminho):\n    pass\n",
-"import json\n\ndef salvar(caminho, dados):\n    with open(caminho, 'w', encoding='utf-8') as f:\n        json.dump(dados, f)\n\ndef carregar(caminho):\n    try:\n        with open(caminho, encoding='utf-8') as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return {}",
-["Em salvar, abra com modo 'w' dentro de um with.",
- "Use json.dump(dados, arquivo) para gravar e json.load(arquivo) para ler.",
- "Em carregar, use try/except FileNotFoundError e retorne {} no except."],
-testes=[("grava e lê", "salvar('t.json', {'x': 1}); assert carregar('t.json') == {'x': 1}, f\"obtido {carregar('t.json')}\""),
-        ("mantém acentos", "salvar('a.json', {'n': 'João'}); assert carregar('a.json') == {'n': 'João'}"),
-        ("arquivo inexistente", "assert carregar('nao_existe.json') == {}, f\"obtido {carregar('nao_existe.json')}\"")],
-requer=[("with", None, "Abra o arquivo com with.")], nome="def salvar"),
+"import json\n\ndef salvar_tarefas(caminho, tarefas):\n    pass\n\ndef carregar_tarefas(caminho):\n    pass\n",
+'''import json
+
+def salvar_tarefas(caminho, tarefas):
+    with open(caminho, "w", encoding="utf-8") as arquivo:
+        json.dump(tarefas, arquivo)
+
+def carregar_tarefas(caminho):
+    try:
+        with open(caminho, encoding="utf-8") as arquivo:
+            return json.load(arquivo)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []''',
+["Em salvar_tarefas, abra o arquivo para escrever: `with open(caminho, \"w\", encoding=\"utf-8\") as arquivo:`.",
+ "Dentro do with, grave com `json.dump(tarefas, arquivo)`: primeiro os dados, depois o arquivo.",
+ "Em carregar_tarefas, abra sem o \"w\" e devolva `json.load(arquivo)`.",
+ "Coloque a leitura em um try. São dois erros possíveis: `except (FileNotFoundError, json.JSONDecodeError):`, devolvendo []."],
+testes=[("salva e carrega", "salvar_tarefas('t.json', ['estudar', 'treinar'])\nassert carregar_tarefas('t.json') == ['estudar', 'treinar'], f\"obtido {carregar_tarefas('t.json')}\""),
+        ("mantém acentos", "salvar_tarefas('a.json', ['pão', 'café'])\nassert carregar_tarefas('a.json') == ['pão', 'café'], f\"obtido {carregar_tarefas('a.json')}\""),
+        igual("arquivo que não existe", "carregar_tarefas('nao_existe.json')", []),
+        ("arquivo estragado", "f = open('ruim.json', 'w'); f.write('[\"estu'); f.close()\nassert carregar_tarefas('ruim.json') == [], 'deveria devolver uma lista vazia'")],
+requer=[("with", None, "Abra o arquivo com with.")], nome="def salvar_tarefas"),
 
 ex("int-tipagem", "Tipagem (type hints)", "fácil",
-"Anotações dizem o tipo esperado: `def f(x: int) -> str`. Não mudam a execução, mas documentam e ajudam o editor a achar erros.",
-"def saudar(nome: str, vezes: int = 1) -> str:\n    return f'Oi, {nome}! ' * vezes",
-"Crie `media(notas: list[float]) -> float`, com as anotações, devolvendo a média (0.0 se a lista estiver vazia).",
-"def media(notas):\n    pass\n",
-"def media(notas: list[float]) -> float:\n    if not notas:\n        return 0.0\n    return sum(notas) / len(notas)",
-["Anote o parâmetro: notas: list[float]",
- "Anote o retorno antes dos dois-pontos: -> float",
- "Trate a lista vazia primeiro (if not notas) e depois retorne sum/len."],
-testes=[("média simples", "assert media([6.0, 8.0]) == 7.0, f'obtido {media([6.0, 8.0])}'"),
-        ("lista vazia", "assert media([]) == 0.0, f'obtido {media([])}'"),
-        ("um valor", "assert media([5.0]) == 5.0, f'obtido {media([5.0])}'")],
-requer=[("anotado", "media", "Anote o tipo do parâmetro e do retorno.")], nome="def media"),
+"def dentro_do_orcamento(custos, limite=10.0):\n    pass\n",
+'''def dentro_do_orcamento(custos: list[float], limite: float = 10.0) -> bool:
+    return sum(custos) <= limite''',
+["Anote o primeiro parâmetro: uma lista de números decimais é `custos: list[float]`.",
+ "No segundo, o tipo vem antes do valor padrão: `limite: float = 10.0`.",
+ "A resposta é verdadeiro ou falso, então o retorno é `-> bool`, antes dos dois-pontos.",
+ "No corpo, basta devolver a comparação: `return sum(custos) <= limite`."],
+testes=[igual("cabe no orçamento", "dentro_do_orcamento([2.5, 3.0])", True), igual("passou do limite", "dentro_do_orcamento([6.0, 5.0])", False),
+        igual("limite maior", "dentro_do_orcamento([6.0, 5.0], 20.0)", True),
+        igual("exatamente no limite", "dentro_do_orcamento([4.0, 6.0])", True), igual("dia sem gastos", "dentro_do_orcamento([])", True)],
+requer=[("anotado", "dentro_do_orcamento", "Anote o tipo dos dois parâmetros e do retorno.")], nome="def dentro_do_orcamento"),
 
 ex("int-testes", "Escrevendo testes", "médio",
-"Um teste chama sua função e usa `assert` para conferir. Bons testes passam no código certo e **falham** no código errado. A ferramenta mais usada é o `pytest`, que executa funções `test_*`.",
-"def soma(a, b):\n    return a + b\n\ndef test_soma():\n    assert soma(2, 3) == 5",
-"Já existe `eh_par(n)`. Escreva funções `test_...` que confiram um número par e um ímpar. Seus testes serão rodados contra versões com defeito.",
-"def eh_par(n):\n    return n % 2 == 0\n\n# escreva seus testes abaixo\n",
-"def eh_par(n):\n    return n % 2 == 0\n\ndef test_par():\n    assert eh_par(4) is True\n\ndef test_impar():\n    assert eh_par(3) is False",
-["O nome da função precisa começar com test_.",
- "Use assert eh_par(4) para conferir um par.",
- "Para o ímpar: assert not eh_par(3). Sem os dois casos, um defeito escapa."],
-testes=[("seus testes passam no código correto", _TESTAR_TESTE + "rodar(lambda n: n % 2 == 0)"),
-        ("pegam a função que sempre diz True", _TESTAR_TESTE + "try:\n    rodar(lambda n: True)\nexcept AssertionError as e:\n    assert 'test_' not in str(e), str(e)\nelse:\n    raise AssertionError('falta testar um número ímpar')"),
-        ("pegam a função que sempre diz False", _TESTAR_TESTE + "try:\n    rodar(lambda n: False)\nexcept AssertionError as e:\n    assert 'test_' not in str(e), str(e)\nelse:\n    raise AssertionError('falta testar um número par')")],
+"def frete_gratis(valor):\n    return valor >= 200\n\n# escreva seus testes abaixo\n",
+'''def frete_gratis(valor):
+    return valor >= 200
+
+def test_valor_alto_tem_frete_gratis():
+    assert frete_gratis(350) is True
+
+def test_valor_baixo_paga_frete():
+    assert frete_gratis(50) is False
+
+def test_limite_de_200():
+    assert frete_gratis(200) is True''',
+["Crie uma função sem parâmetros cujo nome comece com test_, por exemplo `def test_valor_alto():`.",
+ "Dentro dela, afirme o que espera: `assert frete_gratis(350) is True`.",
+ "Faça outra função para um valor baixo: `assert frete_gratis(50) is False`.",
+ "Falta o limite: uma terceira função com `assert frete_gratis(200) is True`. É ela que pega a troca de `>=` por `>`."],
+testes=[("seus testes passam na versão correta", _RODAR + "try:\n    rodar(lambda v: v >= 200)\nexcept AssertionError:\n    raise AssertionError('um dos seus testes falhou no código correto: confira o que ele afirma')"),
+        _defeito("pegam a versão que sempre diz sim", "lambda v: True", "falta testar um valor baixo, que não tem frete grátis"),
+        _defeito("pegam a versão que sempre diz não", "lambda v: False", "falta testar um valor alto, que tem frete grátis"),
+        _defeito("pegam o erro no limite de 200", "lambda v: v > 200", "falta testar o valor exato de 200")],
 nome="def test_"),
 
 ex("int-decoradores", "Decoradores", "difícil",
-"Um decorador é uma função que recebe outra e devolve uma versão com algo a mais. Usa-se com `@nome`. O FastAPI é cheio deles.",
-"def grita(f):\n    def nova(*args):\n        return f(*args).upper()\n    return nova\n\n@grita\ndef oi():\n    return 'oi'",
-"Crie o decorador `dobrar` (dobra o retorno) e use-o em uma função `soma(a, b)`.",
-"# crie dobrar e soma\n",
-"def dobrar(f):\n    def nova(*args, **kwargs):\n        return f(*args, **kwargs) * 2\n    return nova\n\n@dobrar\ndef soma(a, b):\n    return a + b",
-["dobrar recebe uma função: def dobrar(f):",
- "Dentro, crie outra função que chama f(*args) e multiplica por 2; devolva essa função interna.",
- "Coloque @dobrar na linha acima de def soma(a, b)."],
-testes=[("soma(2, 3) → 10", "assert soma(2, 3) == 10, f'obtido {soma(2, 3)}'"),
-        ("soma(0, 0) → 0", "assert soma(0, 0) == 0"),
-        ("dobrar funciona em outra função", "assert dobrar(lambda x: x)(7) == 14")],
-requer=[("decorador", "dobrar", "Aplique o decorador com @dobrar.")], nome="def dobrar"),
+"historico = []\n\n# crie registrar e transferir\n",
+'''historico = []
+
+def registrar(funcao):
+    def embrulho(*args, **kwargs):
+        historico.append(funcao.__name__)
+        return funcao(*args, **kwargs)
+    return embrulho
+
+@registrar
+def transferir(para, valor):
+    return f"R$ {valor} enviados para {para}"''',
+["O decorador recebe uma função: `def registrar(funcao):`. Dentro dele, crie outra função, `embrulho`.",
+ "O embrulho precisa aceitar qualquer parâmetro: `def embrulho(*args, **kwargs):`.",
+ "Dentro do embrulho, adicione `funcao.__name__` ao historico e devolva o resultado de `funcao(*args, **kwargs)`.",
+ "Termine registrar com `return embrulho`, sem parênteses. Depois escreva @registrar na linha acima de `def transferir(para, valor):`."],
+testes=[igual("transferir devolve a mensagem", "transferir('Ana', 50)", "R$ 50 enviados para Ana"),
+        ("a chamada fica no histórico", "historico.clear(); transferir('Ana', 50); transferir('Bia', 10)\nassert historico == ['transferir', 'transferir'], f'histórico: {historico}'"),
+        ("funciona com outras funções", "historico.clear()\n@registrar\ndef somar(a, b=0):\n    return a + b\nr = somar(2, b=3)\nassert r == 5, f'o resultado virou {r}'\nassert historico == ['somar'], f'histórico: {historico}'")],
+requer=[("decorador", "registrar", "Aplique o decorador com @registrar.")], nome="def registrar"),
 
 ex("int-git", "Git: salvando seu trabalho", "fácil",
-"Git guarda o histórico do projeto. `init` começa, `add` separa o que entra, `commit` grava, `branch`/`switch` criam linhas paralelas e `push` envia ao GitHub.",
-"git status\ngit add .\ngit commit -m \"Explica a mudança\"",
-"Escreva, um por linha, os comandos para: iniciar o repositório, adicionar todos os arquivos, fazer um commit com mensagem e criar e entrar no branch `estudos`. (Conferido sem executar.)",
 "# um comando por linha\n",
-"git init\ngit add .\ngit commit -m \"primeiro commit\"\ngit switch -c estudos",
-["São quatro comandos, todos começando com git.",
- "Os três primeiros são init, add e commit -m \"mensagem\".",
- "Para criar e entrar no branch: git switch -c nome (ou git checkout -b nome)."],
+"git init\ngit add .\ngit commit -m \"Primeira versão da calculadora\"\ngit switch -c tela-login",
+["São quatro comandos, todos começando com git. O primeiro transforma a pasta em repositório.",
+ "Para preparar todos os arquivos, use add seguido de um ponto.",
+ "O commit leva -m e a mensagem entre aspas: `git commit -m \"mensagem\"`.",
+ "Para criar um branch e já entrar nele, use `git switch -c` e o nome."],
 tipo="texto",
 checagens=[("Inicia o repositório", r"^\s*git init\b", "Comece com o comando que inicia o repositório."),
-           ("Adiciona todos os arquivos", r"^\s*git add (\.|-A|--all)(\s|$)", "Adicione todos os arquivos: git add seguido de um ponto."),
+           ("Prepara todos os arquivos", r"^\s*git add (\.|-A|--all)(\s|$)", "Prepare todos os arquivos: git add seguido de um ponto."),
            ("Faz commit com mensagem", r"^\s*git commit .*-[a-z]*m\s*[\"'].+[\"']", "O commit precisa de -m e a mensagem entre aspas."),
-           ("Cria e entra no branch estudos", r"^\s*git (switch -c|checkout -b) estudos\b", "Crie e entre no branch estudos em um só comando.")]),
+           ("Cria e entra no branch tela-login", r"^\s*git (switch -c|checkout -b) tela-login\s*$", "Crie e entre no branch tela-login em um só comando.")]),
 ]

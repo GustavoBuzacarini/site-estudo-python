@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const NOMES = { verde: "concluído", laranja: "quase lá", vermelho: "em andamento" };
-let niveis = [], licoes = [], atual = null, relogio = null;
+let niveis = [], licoes = [], atual = null, relogio = null, versao = 1;
 
 function el(tag, texto, classe) {
   const e = document.createElement(tag);
@@ -10,10 +10,63 @@ function el(tag, texto, classe) {
   return e;
 }
 
-// Só `código` e **negrito**; o texto é escapado antes.
+// `código`, **negrito** e *itálico*; o texto é escapado antes e o código não é formatado por dentro.
 function formatar(t) {
   const s = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  return s.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return s.split(/(`[^`]+`)/).map(p => p.startsWith("`") && p.length > 1
+    ? "<code>" + p.slice(1, -1) + "</code>"
+    : p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")).join("");
+}
+
+function comFormato(tag, texto, classe) {
+  const e = el(tag, "", classe);
+  e.innerHTML = formatar(texto);
+  return e;
+}
+
+const ROTULOS = { python: "Python", codigo: "Python", erro: "Cuidado com estes erros", saida: "O que aparece na tela", texto: "" };
+
+// Transforma o texto da aula em blocos: títulos, parágrafos, listas, tabelas, avisos e código.
+function montarTexto(destino, texto) {
+  destino.replaceChildren();
+  const linhas = texto.split(/\r?\n/);
+  const enquanto = teste => { const r = []; while (i < linhas.length && teste(linhas[i])) r.push(linhas[i++]); return r; };
+  let i = 0;
+  while (i < linhas.length) {
+    const linha = linhas[i];
+    if (!linha.trim()) { i++; continue; }
+    if (linha.startsWith("```")) {
+      const tipo = linha.slice(3).trim();
+      i++;
+      const codigo = enquanto(l => !l.startsWith("```")).join("\n");
+      i++;
+      const bloco = el("div", "", "bloco " + tipo);
+      if (ROTULOS[tipo]) bloco.append(el("span", ROTULOS[tipo], "rotulo"));
+      bloco.append(el("pre", codigo));
+      destino.append(bloco);
+    } else if (linha.startsWith("## ")) {
+      destino.append(comFormato("h3", linha.slice(3)));
+      i++;
+    } else if (linha.startsWith("> ")) {
+      destino.append(comFormato("p", enquanto(l => l.startsWith("> ")).map(l => l.slice(2)).join(" "), "nota"));
+    } else if (linha.startsWith("- ") || /^\d+\. /.test(linha)) {
+      const numerada = !linha.startsWith("- "), padrao = numerada ? /^\d+\. / : /^- /;
+      const lista = el(numerada ? "ol" : "ul");
+      for (const l of enquanto(l => padrao.test(l))) lista.append(comFormato("li", l.replace(padrao, "")));
+      destino.append(lista);
+    } else if (linha.startsWith("|")) {
+      const tabela = el("table");
+      enquanto(l => l.startsWith("|")).filter((l, n) => n !== 1).forEach((l, n) => {
+        const tr = el("tr");
+        for (const c of l.split("|").slice(1, -1)) tr.append(comFormato(n ? "td" : "th", c.trim()));
+        tabela.append(tr);
+      });
+      destino.append(tabela);
+    } else {
+      destino.append(comFormato("p", linha));
+      i++;
+    }
+  }
 }
 
 async function api(caminho, corpo) {
@@ -23,7 +76,8 @@ async function api(caminho, corpo) {
   return r.json();
 }
 
-const rascunho = id => "rascunho:" + id;
+// A versão evita misturar o rascunho com o de um exercício antigo.
+const rascunho = id => `rascunho:v${versao}:${id}`;
 
 function desenharMenu() {
   const menu = $("menu");
@@ -53,9 +107,16 @@ function abrir(l) {
   localStorage.setItem("ultima", l.id);
   $("titulo").textContent = l.titulo;
   $("dificuldade").textContent = "Dificuldade: " + l.dificuldade;
-  $("licao").innerHTML = formatar(l.licao);
-  $("enunciado").innerHTML = formatar(l.enunciado);
-  $("exemplo").textContent = l.exemplo;
+  montarTexto($("licao"), l.licao);
+  montarTexto($("exemplo"), l.exemplo);
+  montarTexto($("enunciado"), l.enunciado);
+  $("renovado").hidden = !(l.antigo && l.status === "verde");
+  $("video").hidden = !l.video;
+  if (l.video) {
+    $("video").href = l.video.link;
+    $("video").replaceChildren(el("strong", "▶ Prefere ver em vídeo?"), el("span", `${l.video.titulo} · ${l.video.canal} (abre no YouTube)`));
+  }
+  fecharAvaliacao();
   $("aviso").hidden = l.tipo === "python";
   $("editor").value = localStorage.getItem(rascunho(l.id)) ?? l.codigo ?? l.inicial;
   $("retorno").hidden = true;
@@ -191,6 +252,45 @@ async function enviar() {
   }
 }
 
+function fecharAvaliacao() {
+  $("painel-avaliar").hidden = true;
+  $("avaliado").hidden = true;
+  $("avaliar").hidden = false;
+  $("painel-avaliar").reset();
+}
+
+$("avaliar").onclick = () => {
+  $("painel-avaliar").hidden = false;
+  $("avaliar").hidden = true;
+  $("avaliado").hidden = true;
+  $("painel-avaliar").scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+
+$("painel-avaliar").onsubmit = async e => {
+  e.preventDefault();
+  const l = atual, aviso = $("avaliado");
+  const opcoes = [...document.querySelectorAll("#opcoes input:checked")].map(c => c.value);
+  const comentario = $("comentario").value.trim();
+  if (!opcoes.length && !comentario) {
+    aviso.textContent = "Marque uma opção ou escreva um comentário.";
+    aviso.hidden = false;
+    return;
+  }
+  try {
+    await api("/api/avaliar", { id: l.id, opcoes, comentario });
+    if (atual !== l) return;
+    fecharAvaliacao();
+    aviso.textContent = "Feedback salvo, obrigado! Quando quiser melhorar as lições, peça ao Claude para ler o arquivo avaliacoes.json.";
+    aviso.hidden = false;
+  } catch (erro) {
+    alert("Não consegui salvar. O app.py ainda está rodando? (" + erro.message + ")");
+  }
+};
+
+for (const a of document.querySelectorAll(".etapas a")) {
+  a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); };
+}
+
 $("enviar").onclick = enviar;
 $("dicas").onclick = async () => { const l = atual; const e = await api("/api/dicas/iniciar", { id: l.id }); if (atual === l) contar(l, e); };
 $("reiniciar").onclick = () => {
@@ -223,7 +323,16 @@ $("tema").onclick = () => tema(document.documentElement.dataset.tema === "escuro
 
 (async () => {
   tema(localStorage.getItem("tema") || "escuro");
-  niveis = (await api("/api/curso")).niveis;
+  const curso = await api("/api/curso");
+  niveis = curso.niveis;
+  versao = curso.versao;
+  for (const o of curso.opcoes) {
+    const rotulo = el("label"), caixa = el("input");
+    caixa.type = "checkbox";
+    caixa.value = o;
+    rotulo.append(caixa, el("span", o));
+    $("opcoes").append(rotulo);
+  }
   licoes = niveis.flatMap(n => n.licoes);
   abrir(licoes.find(l => l.id === localStorage.getItem("ultima")) || licoes[0]);
 })().catch(e => { $("titulo").textContent = "Erro ao carregar: " + e.message; });

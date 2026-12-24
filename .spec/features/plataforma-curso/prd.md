@@ -35,6 +35,8 @@ Pedido adicional do cliente, no chat: "as vezes preciso saber da dica na hora, e
 
 Outro pedido do cliente, no chat: "após ter feito todas as dicas, quero que tenha botão de resultado do exercicio, após pressionar ele fara o exercicio como pedido". Critério: AC-011.
 
+Outros pedidos do cliente, no chat: "quero que de uma explicação [...] detalhada, como no padrão dos cursos [...] outro botão como feedback do exercicio [...] uma mini historia/problema para resolver, quero exercicio para resolver problemas reais. Então primeiro uma explicação completa [...] depois um exemplo de um problema, e ai sim o exercicio" e "procure no youtube um video daquele tema explicando [...] só colocar o link". Critérios: AC-012, AC-013, AC-014.
+
 ## Escopo e exclusões
 
 Uso individual, local. Fora: contas, publicação na internet, correção por IA paga (recusada pelo cliente).

@@ -10,6 +10,14 @@ No Windows, dê dois cliques em `iniciar.bat`, ou no PowerShell, dentro desta pa
 
 O site abre em http://127.0.0.1:8000. Para parar, Ctrl+C. Não precisa instalar nada além do Python.
 
+## Cada lição
+
+1. **Entenda**: explicação completa, com exemplos e erros comuns, e um vídeo do YouTube para quem preferir assistir.
+2. **Problema resolvido**: um caso real, com o raciocínio passo a passo.
+3. **Sua vez**: uma história com um problema para você resolver.
+
+O texto das lições fica em `plataforma/conteudo/aulas/`, um arquivo por lição.
+
 ## Como funciona
 
 - **Enviar**: verde (certo), laranja (quase), vermelho (falta bastante).
@@ -18,6 +26,7 @@ O site abre em http://127.0.0.1:8000. Para parar, Ctrl+C. Não precisa instalar 
 - Exercícios de Python são executados. Git, Docker e FastAPI são conferidos pela leitura, sem executar.
 - A correção é por testes prontos, sem IA: um erro incomum recebe apenas o teste que falhou.
 - O progresso fica em `progresso.json`.
+- **Dar feedback desta lição**: sua opinião fica em `avaliacoes.json`. Peça ao Claude para ler e melhorar as lições.
 
 Seu código roda de verdade no seu computador, sem caixa de areia: não cole código de desconhecidos.
 

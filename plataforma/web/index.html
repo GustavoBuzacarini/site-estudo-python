@@ -17,11 +17,15 @@
   <main>
     <article>
       <div class="titulo"><h1 id="titulo">Carregando…</h1><span id="dificuldade" class="selo"></span><span id="situacao" class="selo"></span></div>
-      <p id="licao"></p>
-      <h2>Exemplo</h2>
-      <pre id="exemplo"></pre>
-      <h2>Exercício</h2>
-      <p id="enunciado"></p>
+      <div class="etapas"><a href="#etapa-1">1. Entenda</a><a href="#etapa-2">2. Problema resolvido</a><a href="#etapa-3">3. Sua vez</a></div>
+      <p id="renovado" class="nota" hidden>Esta lição foi refeita: a explicação e o exercício são novos. Sua conclusão anterior continua valendo.</p>
+      <h2 id="etapa-1"><span>1</span>Entenda o conceito</h2>
+      <div id="licao" class="texto"></div>
+      <a id="video" class="video" target="_blank" rel="noopener noreferrer" hidden></a>
+      <h2 id="etapa-2"><span>2</span>Problema resolvido</h2>
+      <div id="exemplo" class="texto"></div>
+      <h2 id="etapa-3"><span>3</span>Sua vez</h2>
+      <div id="enunciado" class="texto"></div>
       <p id="aviso" class="aviso" hidden>Este exercício é corrigido pela leitura do que você escreveu, sem executar.</p>
       <textarea id="editor" spellcheck="false" aria-label="Seu código"></textarea>
       <div class="acoes">
@@ -32,6 +36,15 @@
       </div>
       <section id="retorno" aria-live="polite" hidden></section>
       <section id="painel-dicas" aria-live="polite" hidden></section>
+      <button id="avaliar" type="button" class="botao-leve">💬 Dar feedback desta lição</button>
+      <form id="painel-avaliar" hidden>
+        <strong>O que você achou desta lição?</strong>
+        <div id="opcoes"></div>
+        <label for="comentario">Conte mais, se quiser</label>
+        <textarea id="comentario" maxlength="2000" placeholder="Ex.: não entendi a parte do resto da divisão"></textarea>
+        <button type="submit">Salvar feedback</button>
+      </form>
+      <p id="avaliado" class="aviso" role="status" hidden></p>
     </article>
   </main>
 </div>

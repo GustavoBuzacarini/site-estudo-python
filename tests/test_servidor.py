@@ -68,18 +68,30 @@ class Servidor(unittest.TestCase):
         rota, corpo = "/api/solucao?id=ini-print", {"id": "ini-print"}
         self.assertEqual(self.pedir(rota)[0], 403)
         self.pedir("/api/dicas/iniciar", corpo)
-        for _ in range(3):
+        for _ in range(4):
             status, t = self.pedir(rota)
             self.assertEqual(status, 403)
             self.assertNotIn("codigo", t)
             self.pedir("/api/dicas/adiantar", corpo)
         status, t = self.pedir(rota)
         self.assertEqual(status, 200)
-        self.assertIn("Olá, IA!", json.loads(t)["codigo"])
+        self.assertIn("PADARIA DO BAIRRO", json.loads(t)["codigo"])
         self.assertTrue(json.loads(t)["explicacao"])
         licao = json.loads(self.pedir("/api/curso")[1])["niveis"][0]["licoes"][0]
         self.assertEqual((licao["status"], licao["codigo"]), (None, None))
         self.assertEqual(self.pedir("/api/solucao?id=nao-existe")[0], 404)
+
+    def test_avaliacao(self):
+        """@spec:AC-014 o feedback da lição fica salvo, e um feedback vazio ou estranho é recusado"""
+        rota = "/api/avaliar"
+        for ruim in ({}, {"opcoes": ["Inventada"]}, {"opcoes": "Gostei"}, {"comentario": 5}, {"comentario": "  "}):
+            with self.subTest(ruim):
+                self.assertEqual(self.pedir(rota, {"id": "ini-print", **ruim})[0], 400)
+        for texto in ("ótima aula", "de novo"):
+            self.assertEqual(self.pedir(rota, {"id": "ini-print", "opcoes": ["Gostei"], "comentario": texto})[0], 200)
+        salvo = json.loads(Path(self.pasta.name, "avaliacoes.json").read_text(encoding="utf-8"))
+        self.assertEqual([(a["licao"], a["comentario"]) for a in salvo],
+                         [("ini-print", "ótima aula"), ("ini-print", "de novo")])
 
     def test_curso_nao_vaza_respostas(self):
         """@spec:AC-002 a API entrega as lições sem soluções nem dicas"""
