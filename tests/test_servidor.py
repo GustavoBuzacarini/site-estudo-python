@@ -1,0 +1,64 @@
+import json
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from plataforma.servidor import criar_servidor
+
+
+class Servidor(unittest.TestCase):
+    def setUp(self):
+        self.pasta = tempfile.TemporaryDirectory()
+        self.agora = 1000.0
+        self.s = criar_servidor(0, Path(self.pasta.name, "p.json"), lambda: self.agora)
+        threading.Thread(target=self.s.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.s.server_address[1]}"
+
+    def tearDown(self):
+        self.s.shutdown()
+        self.s.server_close()
+        self.pasta.cleanup()
+
+    def pedir(self, caminho, corpo=None, cabecalhos=None):
+        dados = json.dumps(corpo).encode() if corpo else None
+        req = urllib.request.Request(self.url + caminho, dados, cabecalhos or {"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, r.read().decode()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode()
+
+    def test_recusa_outro_site(self):
+        """@spec:AC-007 pedido vindo de outro site é recusado"""
+        corpo = {"id": "ini-print", "codigo": "print(1)"}
+        for cabecalhos in ({"Content-Type": "application/json", "Origin": "http://exemplo.com"},
+                           {"Content-Type": "text/plain"},
+                           {"Content-Type": "application/json", "Host": "exemplo.com"}):
+            with self.subTest(cabecalhos):
+                self.assertEqual(self.pedir("/api/enviar", corpo, cabecalhos)[0], 403)
+
+    def test_dicas_pela_api(self):
+        """@spec:AC-006 pela API, a dica só chega depois de 2 minutos"""
+        _, t = self.pedir("/api/dicas/iniciar", {"id": "ini-print"})
+        self.assertEqual(json.loads(t)["liberadas"], [])
+        self.agora += 121
+        _, t = self.pedir("/api/dicas?id=ini-print")
+        self.assertEqual(len(json.loads(t)["liberadas"]), 1)
+
+    def test_curso_nao_vaza_respostas(self):
+        """@spec:AC-002 a API entrega as lições sem soluções nem dicas"""
+        status, t = self.pedir("/api/curso")
+        self.assertEqual(status, 200)
+        for campo in ('"solucao"', '"dicas"', '"testes"'):
+            self.assertNotIn(campo, t)
+
+    def test_pagina_e_temas(self):
+        """@spec:AC-009 a página tem botão de tema e os dois temas sem preto ou branco puros"""
+        self.assertIn('id="tema"', self.pedir("/")[1])
+        css = self.pedir("/style.css")[1].lower()
+        self.assertIn("data-tema=claro", css)
+        for cor in ("#000;", "#000000", "#fff;", "#ffffff"):
+            self.assertNotIn(cor, css)

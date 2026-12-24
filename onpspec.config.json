@@ -1,0 +1,6 @@
+{
+  "testCommand": "py tests/run_tap.py",
+  "reporter": "tap",
+  "testGlobs": ["tests/**"],
+  "srcGlobs": ["app.py", "plataforma/**"]
+}

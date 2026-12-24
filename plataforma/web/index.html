@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso Eng-IA · Python</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <strong class="marca">Curso <span>Eng-IA</span></strong>
+  <div class="progresso"><div class="barra"><i id="barra"></i></div><span id="contagem"></span></div>
+  <button id="tema" class="botao-leve" type="button">Tema claro</button>
+</header>
+<div class="corpo">
+  <nav id="menu" aria-label="Lições"></nav>
+  <main>
+    <article>
+      <div class="titulo"><h1 id="titulo">Carregando…</h1><span id="dificuldade" class="selo"></span><span id="situacao" class="selo"></span></div>
+      <p id="licao"></p>
+      <h2>Exemplo</h2>
+      <pre id="exemplo"></pre>
+      <h2>Exercício</h2>
+      <p id="enunciado"></p>
+      <p id="aviso" class="aviso" hidden>Este exercício é corrigido pela leitura do que você escreveu, sem executar.</p>
+      <textarea id="editor" spellcheck="false" aria-label="Seu código"></textarea>
+      <div class="acoes">
+        <button id="enviar" type="button">Enviar (Ctrl+Enter)</button>
+        <button id="dicas" type="button" class="botao-leve">💡 Dicas</button>
+        <button id="reiniciar" type="button" class="botao-leve">Recomeçar</button>
+        <button id="proxima" type="button" class="botao-leve">Próxima lição →</button>
+      </div>
+      <section id="retorno" aria-live="polite" hidden></section>
+      <section id="painel-dicas" aria-live="polite" hidden></section>
+    </article>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

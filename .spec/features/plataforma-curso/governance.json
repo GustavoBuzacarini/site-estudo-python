@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "large": true,
+  "documentationContract": "onp-docs-v1",
+  "domains": [],
+  "clientRequest": "Quero que faça um site para eu aprender python, como uma plataforma de curso mesmo, voce me ensina os comandos basicos para iniciantes, depois intermediarios e dificeis, cada ensino um exercicio [...] ao enviar, quero que voce analise o código execute ele, e confirme [...] fundo verde [...] laranja [...] vermelho [...] botao de dicas [...] 2 min [...]",
+  "review": null,
+  "decisions": []
+}

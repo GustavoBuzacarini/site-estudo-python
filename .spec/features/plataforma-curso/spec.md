@@ -1,0 +1,84 @@
+# Spec: Plataforma de Curso Eng-IA
+
+> feature: plataforma-curso
+> status: em-implementacao
+
+Documentos: [PRD](prd.md) · [ADR](adr.md) · [TDD](design.md) · [Pesquisa](research.md) · [Spec](spec.md) · [Tarefas](tasks.md)
+
+## Contexto
+
+Um iniciante quer aprender Python praticando, rumo a Engenheiro de IA.
+
+## Histórias
+
+### US-001 — Estudar por níveis
+Como aluno, quero lições organizadas com exercícios, para evoluir passo a passo.
+
+#### AC-001 — O curso tem três níveis em ordem
+- **Dado** o site aberto
+- **Quando** vejo o menu
+- **Então** aparecem Iniciante, Intermediário e Difícil, cada um com várias lições
+
+#### AC-002 — Toda lição tem explicação, exercício, dificuldade e dicas
+- **Dado** uma lição qualquer
+- **Quando** eu a abro
+- **Então** vejo explicação, exemplo, enunciado, dificuldade e há pelo menos 3 dicas
+
+### US-002 — Ter o código corrigido
+Como aluno, quero que meu código seja executado e avaliado, para saber se acertei.
+
+#### AC-003 — Resposta certa fica verde
+- **Dado** uma solução correta
+- **Quando** envio
+- **Então** vejo parabéns com fundo verde
+
+#### AC-004 — Quase certo fica laranja com dicas do ajuste
+- **Dado** um código que erra por pouco
+- **Quando** envio
+- **Então** o fundo fica laranja e a tela diz o que ajustar
+
+#### AC-005 — Muito errado fica vermelho
+- **Dado** um código vazio ou que falha na maior parte
+- **Quando** envio
+- **Então** o fundo fica vermelho e a tela lista o que falta
+
+#### AC-007 — Código travado ou pedido de outro site não derruba nada
+- **Dado** um loop infinito, ou um pedido vindo de outro site
+- **Quando** chega ao servidor
+- **Então** o loop é interrompido com aviso e o pedido estranho é recusado
+
+### US-003 — Receber dicas no meu tempo
+Como aluno, quero pensar antes de cada dica, para aprender de verdade.
+
+#### AC-006 — Uma dica nova a cada 2 minutos
+- **Dado** o botão de dicas ativado
+- **Quando** passam 2, 4, 6 minutos
+- **Então** é liberada uma dica por intervalo, e antes dos 2 minutos nenhuma
+
+### US-004 — Acompanhar e estudar com conforto
+Como aluno, quero ver meu progresso num site confortável, para continuar de onde parei.
+
+#### AC-008 — O progresso fica salvo
+- **Dado** um exercício já resolvido
+- **Quando** reabro o site
+- **Então** ele continua marcado como concluído, mesmo que eu envie algo errado depois
+
+#### AC-009 — Tema confortável claro e escuro
+- **Dado** o site aberto
+- **Quando** uso o botão de tema
+- **Então** alterno entre escuro e claro, ambos sem branco ou preto puros
+
+## Fora de escopo
+
+- Contas, publicação na internet, correção por IA paga.
+
+## Suposições
+
+| ID | Suposição | Status | Resolução |
+|---|---|---|---|
+| ASM-001 | "Passar 2 min" conta do clique no botão de dicas, e a 1ª dica só aparece depois disso | confirmada | é o texto literal do pedido |
+| ASM-002 | Git, Docker e FastAPI podem ser conferidos sem executar, avisando na tela | confirmada | decorre da escolha "grátis, local", sem instalar nada |
+
+## Perguntas em aberto
+
+Nenhuma.
