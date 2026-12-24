@@ -5,12 +5,12 @@
   "domains": [],
   "clientRequest": "Quero que faça um site para eu aprender python, como uma plataforma de curso mesmo, voce me ensina os comandos basicos para iniciantes, depois intermediarios e dificeis, cada ensino um exercicio [...] ao enviar, quero que voce analise o código execute ele, e confirme [...] fundo verde [...] laranja [...] vermelho [...] botao de dicas [...] 2 min [...]",
   "review": {
-    "summary": "Projeto novo: não há PRD, ADR ou domínio anterior. Spec, TDD e tarefas lidos; nenhum conflito com a constituição.",
-    "reviewer": "Claude Code, sessão de 2026-12-24",
+    "summary": "AC-010 estende AC-006 a pedido do cliente: o aluno escolhe pular a espera; a liberação automática a cada 2 minutos continua. Sem conflito com a constituição.",
+    "reviewer": "Claude Code, pedido adicional no chat",
     "conflicts": [],
-    "fingerprint": "720fb79d877086535c9e0282fea109f9e209e45b6fdcb48ae6857587f32495a2",
-    "ownFingerprint": "720fb79d877086535c9e0282fea109f9e209e45b6fdcb48ae6857587f32495a2",
-    "reviewedAt": "2026-12-24T19:30:20.179Z",
+    "fingerprint": "3000f63bf9d36abd4b2640965058965ce28cc6a0d685f13ab21d952a1804f191",
+    "ownFingerprint": "3000f63bf9d36abd4b2640965058965ce28cc6a0d685f13ab21d952a1804f191",
+    "reviewedAt": "2026-12-24T19:50:31.736Z",
     "documents": [
       ".spec/features/plataforma-curso/prd.md",
       ".spec/features/plataforma-curso/adr.md",

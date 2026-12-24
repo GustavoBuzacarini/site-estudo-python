@@ -66,6 +66,27 @@ function abrir(l) {
   atualizarDicas(l);  // retoma a contagem se as dicas já estavam ativas
 }
 
+function textoContagem(estado, segundos) {
+  const m = Math.floor(segundos / 60), s = String(segundos % 60).padStart(2, "0");
+  const intro = estado.liberadas.length ? "Tente aplicar. Próxima dica em " : "Pense um pouco no exercício. Primeira dica em ";
+  return `${intro}${m}:${s} (${estado.liberadas.length}/${estado.total})`;
+}
+
+const botaoAgora = el("button", "Próxima dica agora", "botao-leve");
+botaoAgora.type = "button";
+botaoAgora.onclick = async () => {
+  const l = atual;
+  botaoAgora.disabled = true;
+  try {
+    const estado = await api("/api/dicas/adiantar", { id: l.id });
+    if (atual === l) contar(l, estado);
+  } catch (e) {
+    alert("Não consegui buscar a dica. O app.py ainda está rodando? (" + e.message + ")");
+  } finally {
+    botaoAgora.disabled = false;
+  }
+};
+
 function desenharDicas(estado, segundos) {
   const painel = $("painel-dicas");
   painel.hidden = !estado.ativo;
@@ -76,9 +97,10 @@ function desenharDicas(estado, segundos) {
   for (const d of estado.liberadas) { const li = el("li"); li.innerHTML = formatar(d); lista.append(li); }
   painel.append(lista);
   if (segundos !== null) {
-    const m = Math.floor(segundos / 60), s = String(segundos % 60).padStart(2, "0");
-    const intro = estado.liberadas.length ? "Tente aplicar. Próxima dica em " : "Pense um pouco no exercício. Primeira dica em ";
-    painel.append(el("p", `${intro}${m}:${s} (${estado.liberadas.length}/${estado.total})`, "aviso"));
+    const texto = el("p", textoContagem(estado, segundos), "aviso");
+    texto.id = "contagem-dica";
+    painel.append(texto);
+    painel.append(botaoAgora);
   } else {
     painel.append(el("p", "Essas são todas as dicas. Você consegue!", "aviso"));
   }
@@ -92,7 +114,8 @@ function contar(l, estado) {
   relogio = setInterval(() => {
     const resta = Math.max(0, Math.round((fim - Date.now()) / 1000));
     if (resta === 0) { clearInterval(relogio); setTimeout(() => atualizarDicas(l), 600); }
-    desenharDicas(estado, resta);
+    const texto = $("contagem-dica");
+    if (texto) texto.textContent = textoContagem(estado, resta);
   }, 1000);
 }
 

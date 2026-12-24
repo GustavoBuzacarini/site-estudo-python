@@ -23,3 +23,8 @@ Documentos: [PRD](prd.md) · [ADR](adr.md) · [TDD](design.md) · [Pesquisa](res
 
 - Refs: US-001
 - Arquivos: README.md, iniciar.bat
+
+## T-005 — Botão de dica imediata [concluida]
+
+- Refs: AC-010
+- Arquivos: plataforma/dicas.py, plataforma/progresso.py, plataforma/servidor.py, plataforma/web/app.js, tests/test_servidor.py, README.md

@@ -1,11 +1,11 @@
 {
   "feature": "plataforma-curso",
-  "timestamp": "2026-12-24T19:30:32.534Z",
-  "gitRev": "82941f1",
+  "timestamp": "2026-12-24T19:50:45.317Z",
+  "gitRev": "0eaa21b",
   "command": "py tests/run_tap.py",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 14,
+  "testsParsed": 15,
   "results": {
     "AC-001": {
       "status": "pass",
@@ -40,6 +40,11 @@
     "AC-006": {
       "status": "pass",
       "testName": "@spec:AC-006 nenhuma dica antes de 2 minutos e uma a cada intervalo",
+      "method": "tap"
+    },
+    "AC-010": {
+      "status": "pass",
+      "testName": "@spec:AC-010 depois de ativar, a próxima dica pode ser pedida sem esperar",
       "method": "tap"
     },
     "AC-008": {

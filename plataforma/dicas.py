@@ -3,6 +3,14 @@
 INTERVALO = 120  # segundos
 
 
+def adiantar(dicas, inicio, agora):
+    """Devolve um novo início que libera a próxima dica agora."""
+    liberadas = len(estado(dicas, inicio, agora)["liberadas"])
+    if liberadas >= len(dicas):
+        return inicio
+    return agora - (liberadas + 1) * INTERVALO
+
+
 def estado(dicas, inicio, agora):
     total = len(dicas)
     if inicio is None:

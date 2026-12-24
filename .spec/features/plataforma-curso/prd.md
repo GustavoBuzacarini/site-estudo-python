@@ -31,6 +31,8 @@ Resultado: estudar e praticar no próprio computador. Métrica: exercícios com 
 | Dicas a cada 2 minutos | pedido | alta | AC-006 |
 | Organizado, tema confortável | pedido | alta | AC-009 |
 
+Pedido adicional do cliente, no chat: "as vezes preciso saber da dica na hora, entoa quero que após ativar a dica, se eu quiser a dica ja sem esperar o tempo tenha um proximo botão para me dar a dica imediata". Critério: AC-010.
+
 ## Escopo e exclusões
 
 Uso individual, local. Fora: contas, publicação na internet, correção por IA paga (recusada pelo cliente).

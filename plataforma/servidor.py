@@ -98,6 +98,11 @@ def criar_servidor(porta=8000, arquivo_progresso="progresso.json", relogio=time.
             if self.path == "/api/dicas/iniciar":
                 progresso.iniciar_dicas(exercicio["id"], relogio())
                 return self.responder(200, self.estado_dicas(exercicio))
+            if self.path == "/api/dicas/adiantar":
+                agora = relogio()
+                progresso.adiantar_dicas(exercicio["id"],
+                                         lambda inicio: dicas.adiantar(exercicio["dicas"], inicio, agora))
+                return self.responder(200, self.estado_dicas(exercicio))
             self.responder(404, {"erro": "não encontrado"})
 
     return ThreadingHTTPServer(("127.0.0.1", porta), Pedido)

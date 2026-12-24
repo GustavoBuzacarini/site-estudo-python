@@ -55,6 +55,11 @@ Como aluno, quero pensar antes de cada dica, para aprender de verdade.
 - **Quando** passam 2, 4, 6 minutos
 - **Então** é liberada uma dica por intervalo, e antes dos 2 minutos nenhuma
 
+#### AC-010 — Próxima dica na hora, se o aluno quiser
+- **Dado** as dicas já ativadas
+- **Quando** clico em "Próxima dica agora"
+- **Então** a dica seguinte aparece sem espera, e a contagem de 2 minutos recomeça para a próxima
+
 ### US-004 — Acompanhar e estudar com conforto
 Como aluno, quero ver meu progresso num site confortável, para continuar de onde parei.
 

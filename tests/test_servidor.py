@@ -48,6 +48,21 @@ class Servidor(unittest.TestCase):
         _, t = self.pedir("/api/dicas?id=ini-print")
         self.assertEqual(len(json.loads(t)["liberadas"]), 1)
 
+    def test_dica_na_hora(self):
+        """@spec:AC-010 depois de ativar, a próxima dica pode ser pedida sem esperar"""
+        def dica(rota):
+            return json.loads(self.pedir(rota, {"id": "ini-print"})[1])
+        self.assertFalse(dica("/api/dicas/adiantar")["ativo"])  # sem ativar, não libera
+        dica("/api/dicas/iniciar")
+        e = dica("/api/dicas/adiantar")
+        self.assertEqual((len(e["liberadas"]), e["proxima_em"]), (1, 120))
+        self.agora += 50
+        e = dica("/api/dicas/adiantar")
+        self.assertEqual((len(e["liberadas"]), e["proxima_em"]), (2, 120))
+        for _ in range(5):
+            e = dica("/api/dicas/adiantar")
+        self.assertEqual((len(e["liberadas"]), e["proxima_em"]), (e["total"], None))
+
     def test_curso_nao_vaza_respostas(self):
         """@spec:AC-002 a API entrega as lições sem soluções nem dicas"""
         status, t = self.pedir("/api/curso")

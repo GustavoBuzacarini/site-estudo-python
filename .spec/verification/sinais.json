@@ -27,6 +27,96 @@
       "primeiraVez": "2026-12-24T19:29:51.088Z",
       "ultimaVez": "2026-12-24T19:29:51.088Z",
       "gitRev": "82941f1"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/__pycache__/__init__.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/__pycache__/__init__.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.126Z",
+      "ultimaVez": "2026-12-24T19:50:46.128Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/__pycache__/corretor.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/__pycache__/corretor.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/__pycache__/dicas.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/__pycache__/dicas.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/__pycache__/progresso.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/__pycache__/progresso.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/__pycache__/servidor.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/__pycache__/servidor.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/conteudo/__pycache__/__init__.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/conteudo/__pycache__/__init__.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/conteudo/__pycache__/_base.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/conteudo/__pycache__/_base.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/conteudo/__pycache__/dificil.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/conteudo/__pycache__/dificil.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/conteudo/__pycache__/iniciante.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/conteudo/__pycache__/iniciante.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
+    },
+    "ARQUIVO_ORFAO::—::plataforma/conteudo/__pycache__/intermediario.cpython-313.pyc": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "plataforma/conteudo/__pycache__/intermediario.cpython-313.pyc",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-24T19:50:46.129Z",
+      "ultimaVez": "2026-12-24T19:50:46.129Z",
+      "gitRev": "0eaa21b"
     }
   }
 }

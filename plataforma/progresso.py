@@ -34,6 +34,14 @@ class Progresso:
                 item["status"] = nivel
             self._salvar()
 
+    def adiantar_dicas(self, exercicio_id, calcular):
+        """Só vale para dicas já ativadas; calcular recebe o início atual."""
+        with self.trava:
+            item = self.dados.get(exercicio_id, {})
+            if "dicas_inicio" in item:
+                item["dicas_inicio"] = calcular(item["dicas_inicio"])
+                self._salvar()
+
     def iniciar_dicas(self, exercicio_id, agora):
         with self.trava:
             item = self.dados.setdefault(exercicio_id, {})
