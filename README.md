@@ -1,8 +1,18 @@
-# Plataforma de Curso Eng-IA
+# Site de Estudo Python
 
-Curso de Python para praticar no seu computador (US-001). São 24 lições em três níveis.
+Plataforma para aprender Python do zero, entendendo os conceitos na prática.
 
-## Como abrir
+## O que tem
+- Aulas com explicações e exemplos
+- Problemas resolvidos
+- Exercícios com dicas passo a passo
+
+## Tecnologias
+Python, HTML, CSS e JavaScript
+
+São 24 lições em três níveis (US-001).
+
+## Como rodar
 
 No Windows, dê dois cliques em `iniciar.bat`, ou no PowerShell, dentro desta pasta:
 
